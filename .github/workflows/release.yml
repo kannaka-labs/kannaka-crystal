@@ -5,7 +5,17 @@ on:
     tags: ['v*']
 
 jobs:
+  # Without release-reasons/<tag>.json on the default branch nothing is published
+  # (kannaka-memory scripts/check-release-reason.py). Add it, then re-run this job.
+  release-reason:
+    uses: kannaka-labs/kannaka-memory/.github/workflows/release-reason.yml@master
+    permissions:
+      contents: read
+    with:
+      tag: ${{ github.ref_name }}
+
   build:
+    needs: release-reason
     strategy:
       matrix:
         include:
